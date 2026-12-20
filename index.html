@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio & CV of Abdul Rohman Hoerudin, S.Kom. — IT Staff, Information Systems Graduate, and Full-Stack Web Developer." />
+  <title>Abdul Rohman Hoerudin, S.Kom. | Portfolio &amp; CV</title>
+
+  <!-- Custom Favicon ARH (tanpa perlu file gambar terpisah) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2b5b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='800' fill='%23ffffff'%3EARH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font formal & bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== MOBILE TOP BAR ========== -->
+  <header class="mobile-bar">
+    <a href="#home" class="mobile-brand">
+      <span class="mini-badge">ARH</span>
+      <span>Abdul Rohman H.</span>
+    </a>
+    <div class="mobile-actions">
+      <button class="icon-btn lang-toggle-btn" type="button" aria-label="Switch language">ID</button>
+      <button class="icon-btn theme-toggle-btn" type="button" aria-label="Toggle dark or light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button id="menuToggle" class="icon-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ========== SHELL LAYOUT (SIDEBAR + MAIN) ========== -->
+  <div class="app-shell">
+    <!-- ========== SIDEBAR KIRI ========== -->
+    <aside class="sidebar" id="sidebar" aria-label="Profile and navigation sidebar">
+      <div class="sidebar-top">
+        <!-- Toolbar desktop: EN/ID & Dark/Light -->
+        <div class="sidebar-controls">
+          <button class="icon-btn lang-toggle-btn" type="button" aria-label="Switch language">ID</button>
+          <button class="icon-btn theme-toggle-btn" type="button" aria-label="Toggle dark or light theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Foto Profil Bulat -->
+        <div class="avatar-ring" id="avatarFrame">
+          <img id="profileImg" src="assets/profile.jpg" alt="Abdul Rohman Hoerudin" class="avatar-img" />
+          <div class="avatar-fallback" aria-hidden="true">ARH</div>
+        </div>
+
+        <h2 class="sidebar-name">Abdul Rohman<br />Hoerudin, S.Kom.</h2>
+        <p class="sidebar-role" data-i18n="side.role">IT Staff &bull; Admin &bull; Full-Stack Web</p>
+        <p class="sidebar-location" data-i18n="side.location">Bandung, West Java</p>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <a href="#home" class="active" data-i18n="nav.home">Overview</a>
+        <a href="#about" data-i18n="nav.about">About Me</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#certifications" data-i18n="nav.certifications">Certifications</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="assets/cv-abdul-rohman-hoerudin.pdf" class="btn btn-primary btn-full" download>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-i18n="side.cv">Download CV</span>
+        </a>
+        <button id="printBtn" class="btn btn-sidebar-outline btn-full" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="side.print">Print / Save PDF</span>
+        </button>
+
+        <div class="sidebar-socials">
+          <a href="mailto:abdulrohmanhoerudin@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+          <a href="https://wa.me/6285124486914" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/abdul-rohman-a61974383/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.8c0-1.86-.03-4.25-2.59-4.25-2.59 0-2.99 2.02-2.99 4.11V23H8V8z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com/al_dulz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== KONTEN UTAMA ========== -->
+    <main class="main-content">
+      <!-- Header khusus saat dicetak (Print to PDF) -->
+      <div class="print-header">
+        <h1>Abdul Rohman Hoerudin, S.Kom.</h1>
+        <p>IT Staff &bull; Administration &bull; Full-Stack Web Developer</p>
+        <p>Bandung, West Java (Open to Relocation) &bull; abdulrohmanhoerudin@gmail.com &bull; +62 851-2448-6914 &bull; github.com/Dulz12 &bull; linkedin.com/in/abdul-rohman-a61974383</p>
+      </div>
+
+      <!-- ========== HERO / OVERVIEW ========== -->
+      <section id="home" class="hero reveal">
+        <span class="status-badge" data-i18n="hero.badge">Open to Full-Time &amp; Freelance Opportunities</span>
+        <p class="hero-greeting" data-i18n="hero.greeting">Hello, I am</p>
+        <h1>Abdul Rohman Hoerudin<span class="degree">, S.Kom.</span></h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Information Systems Graduate &bull; IT Staff &bull; Admin &bull; Full-Stack Web Developer
+        </p>
+        <p class="hero-summary" data-i18n="hero.summary">
+          Dedicated Information Systems graduate experienced in IT support, network maintenance, administrative data processing, and building reliable web applications using PHP, CodeIgniter 4, Laravel, and MySQL. Based in Bandung and ready to relocate nationwide.
+        </p>
+
+        <div class="hero-cta">
+          <a href="assets/cv-abdul-rohman-hoerudin.pdf" class="btn btn-primary" download>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="hero.btn_cv">Download CV</span>
+          </a>
+          <a href="#projects" class="btn btn-secondary" data-i18n="hero.btn_projects">View Projects</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.btn_contact">Contact Me</a>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <strong class="stat-value">3.50</strong>
+            <span class="stat-label" data-i18n="stat.gpa">GPA / 4.00</span>
+          </div>
+          <div class="stat-card card">
+            <strong class="stat-value">2025</strong>
+            <span class="stat-label" data-i18n="stat.grad">Graduate</span>
+          </div>
+          <div class="stat-card card">
+            <strong class="stat-value">1+</strong>
+            <span class="stat-label" data-i18n="stat.proj">Featured Project</span>
+          </div>
+          <div class="stat-card card">
+            <strong class="stat-value">6</strong>
+            <span class="stat-label" data-i18n="stat.cert">Certifications</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ABOUT ME ========== -->
+      <section id="about" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="about.title">About Me</h2>
+          <p data-i18n="about.subtitle">Professional profile and career objective</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card card-pad prose">
+            <p data-i18n="about.p1">
+              I hold a Bachelor of Information Systems (S.Kom.) from Universitas Ma'soem (2021–2025) with a 3.50 GPA. Currently, I work as an IT Staff at PT Tata Global Sentosa, handling hardware/software troubleshooting, network maintenance, and IT data administration.
+            </p>
+            <p data-i18n="about.p2">
+              Alongside IT operations, I build web-based information systems and CRUD applications using PHP (CodeIgniter 4 / Laravel), MySQL, HTML, CSS, and JavaScript, reinforced by AI-assisted development workflows. I am disciplined, detail-oriented with data, and open to career opportunities or freelance collaborations.
+            </p>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-card card">
+              <span class="meta-label" data-i18n="about.loc_label">Domicile</span>
+              <strong data-i18n="about.loc_val">Bandung, West Java</strong>
+            </div>
+            <div class="meta-card card">
+              <span class="meta-label" data-i18n="about.reloc_label">Relocation</span>
+              <strong data-i18n="about.reloc_val">Open (Out of City / Province)</strong>
+            </div>
+            <div class="meta-card card">
+              <span class="meta-label" data-i18n="about.deg_label">Education</span>
+              <strong data-i18n="about.deg_val">S.Kom. — Information Systems</strong>
+            </div>
+            <div class="meta-card card">
+              <span class="meta-label" data-i18n="about.focus_label">Focus</span>
+              <strong data-i18n="about.focus_val">IT Staff, Admin &amp; Web Dev</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FREELANCE SERVICES ========== -->
+      <section id="services" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="srv.title">Freelance Services</h2>
+          <p data-i18n="srv.subtitle">Practical digital solutions for businesses, schools, and individuals</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="srv.s1_title">Website Development</h3>
+            <p class="muted" data-i18n="srv.s1_desc">
+              Responsive company profile, portfolio, and landing page websites built for clarity, speed, and mobile compatibility.
+            </p>
+            <a href="#contact" class="inline-link" data-i18n="srv.cta">Discuss via Contact &rarr;</a>
+          </article>
+
+          <article class="service-card card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="srv.s2_title">CRUD Systems &amp; Web Apps</h3>
+            <p class="muted" data-i18n="srv.s2_desc">
+              Custom web-based management systems such as attendance apps, inventory tracking, and internal dashboards with MySQL databases.
+            </p>
+            <a href="#contact" class="inline-link" data-i18n="srv.cta">Discuss via Contact &rarr;</a>
+          </article>
+
+          <article class="service-card card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="srv.s3_title">Admin &amp; Data Processing</h3>
+            <p class="muted" data-i18n="srv.s3_desc">
+              Structured data entry, reporting, spreadsheet automation, and document formatting using Microsoft Office, WPS, and Google Sheets.
+            </p>
+            <a href="#contact" class="inline-link" data-i18n="srv.cta">Discuss via Contact &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== EXPERIENCE (1 TIMELINE + TABS) ========== -->
+      <section id="experience" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="exp.title">Experience</h2>
+          <p data-i18n="exp.subtitle">Work history, internship, and freelance availability</p>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Experience categories">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-exp-filter="all" data-i18n="exp.tab_all">All</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-exp-filter="fulltime" data-i18n="exp.tab_fulltime">Full-Time</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-exp-filter="internship" data-i18n="exp.tab_intern">Internship</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-exp-filter="freelance" data-i18n="exp.tab_freelance">Freelance</button>
+        </div>
+
+        <div class="timeline" id="experienceTimeline">
+          <!-- PT Tata Global Sentosa -->
+          <article class="timeline-item card" data-exp-cat="fulltime">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="item-meta">
+              <span class="item-date" data-i18n="exp.e1_date">August 2025 – Present</span>
+              <span class="tag" data-i18n="exp.tag_fulltime">Full-Time</span>
+            </div>
+            <h3 data-i18n="exp.e1_role">IT Staff</h3>
+            <p class="item-org" data-i18n="exp.e1_comp">PT Tata Global Sentosa</p>
+            <ul class="bullet-list">
+              <li data-i18n="exp.e1_d1">Perform daily hardware and software troubleshooting to minimize operational downtime.</li>
+              <li data-i18n="exp.e1_d2">Maintain internal computer networks and ensure stable connectivity across work areas.</li>
+              <li data-i18n="exp.e1_d3">Handle IT data input, inventory recap, and structured administrative reporting.</li>
+            </ul>
+          </article>
+
+          <!-- Freelance Status -->
+          <article class="timeline-item card" data-exp-cat="freelance">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="item-meta">
+              <span class="item-date" data-i18n="exp.e2_date">Available Now</span>
+              <span class="tag tag-accent" data-i18n="exp.tag_freelance">Freelance</span>
+            </div>
+            <h3 data-i18n="exp.e2_role">Open for Freelance Projects</h3>
+            <p class="item-org" data-i18n="exp.e2_comp">Website, CRUD Systems &amp; Admin Data</p>
+            <p class="muted" data-i18n="exp.e2_desc">
+              Available for remote or project-based work covering responsive website creation, PHP/MySQL CRUD applications, and administrative data recap/processing.
+            </p>
+            <a href="#contact" class="inline-link mt-sm" data-i18n="exp.e2_cta">Get in touch for projects &rarr;</a>
+          </article>
+
+          <!-- PT Telkom Magang -->
+          <article class="timeline-item card" data-exp-cat="internship">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="item-meta">
+              <span class="item-date" data-i18n="exp.e3_date">2020 (2 Months)</span>
+              <span class="tag" data-i18n="exp.tag_intern">Internship</span>
+            </div>
+            <h3 data-i18n="exp.e3_role">Fiber Optic Technician (Intern)</h3>
+            <p class="item-org" data-i18n="exp.e3_comp">PT Telkom — Sadang Serang, Bandung</p>
+            <ul class="bullet-list">
+              <li data-i18n="exp.e3_d1">Completed a 2-month technical internship during the COVID-19 period supporting fiber optic operations.</li>
+              <li data-i18n="exp.e3_d2">Assisted field inspection, basic connectivity checks, and technical activity documentation.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== EDUCATION ========== -->
+      <section id="education" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="edu.title">Education</h2>
+          <p data-i18n="edu.subtitle">Academic qualification and undergraduate thesis</p>
+        </div>
+
+        <article class="edu-card card card-pad">
+          <div class="icon-box icon-box-lg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <div class="edu-body">
+            <div class="item-meta">
+              <span class="item-date" data-i18n="edu.date">2021 – 2025</span>
+              <span class="tag">GPA / IPK: 3.50 / 4.00</span>
+            </div>
+            <h3 data-i18n="edu.degree">Bachelor of Information Systems (S.Kom.)</h3>
+            <p class="item-org" data-i18n="edu.school">Universitas Ma'soem</p>
+
+            <div class="thesis-box">
+              <span class="meta-label" data-i18n="edu.thesis_label">Undergraduate Thesis</span>
+              <p class="thesis-title" data-i18n="edu.thesis_title">
+                "Rancang Bangun Aplikasi Presensi Siswa Berbasis Website Menggunakan Teknologi QR Code di SMK Perkasa 2 Cimanggung"
+              </p>
+              <p class="muted thesis-note" data-i18n="edu.thesis_note">
+                Design and development of a web-based student attendance application using QR Code technology built with PHP, CodeIgniter 4, MySQL, HTML, CSS, and JavaScript.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== SKILLS ========== -->
+      <section id="skills" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="skills.title">Skills &amp; Competencies</h2>
+          <p data-i18n="skills.subtitle">Categorized by proficiency level for clarity</p>
+        </div>
+
+        <div class="skills-stack">
+          <!-- Mahir / Proficient -->
+          <div class="card card-pad">
+            <div class="skill-group-head">
+              <h3 data-i18n="skills.prof_title">Proficient (Core Skills)</h3>
+              <span class="tag tag-accent" data-i18n="skills.prof_badge">Proficient</span>
+            </div>
+
+            <p class="skill-sublabel" data-i18n="skills.web_sub">Web Development, Database &amp; Workflow</p>
+            <div class="badge-list">
+              <span class="skill-badge proficient">PHP (CI4 / Laravel)</span>
+              <span class="skill-badge proficient">MySQL</span>
+              <span class="skill-badge proficient">SQL</span>
+              <span class="skill-badge proficient">ERD</span>
+              <span class="skill-badge proficient">HTML5</span>
+              <span class="skill-badge proficient">CSS3</span>
+              <span class="skill-badge proficient">JavaScript</span>
+              <span class="skill-badge proficient">AI-Assisted Development</span>
+            </div>
+
+            <p class="skill-sublabel mt-md" data-i18n="skills.adm_sub">Administration &amp; IT Support</p>
+            <div class="badge-list">
+              <span class="skill-badge proficient">Microsoft Office (Word, Excel, PPT)</span>
+              <span class="skill-badge proficient">WPS Office</span>
+              <span class="skill-badge proficient">Google Sheets</span>
+              <span class="skill-badge proficient">Google Workspace</span>
+              <span class="skill-badge proficient" data-i18n="skills.adm_data">IT Data Entry &amp; Recap</span>
+              <span class="skill-badge proficient" data-i18n="skills.adm_trouble">Hardware &amp; Software Troubleshooting</span>
+              <span class="skill-badge proficient" data-i18n="skills.adm_net">Network Maintenance</span>
+            </div>
+          </div>
+
+          <!-- Familiar / Bahasa & Tools Tambahan -->
+          <div class="card card-pad">
+            <div class="skill-group-head">
+              <h3 data-i18n="skills.fam_title">Additional Languages &amp; Tools</h3>
+              <span class="tag" data-i18n="skills.fam_badge">Familiar / Adaptable</span>
+            </div>
+            <p class="muted skill-desc" data-i18n="skills.fam_desc">
+              Able to work productively across additional languages and frameworks, especially with documentation and AI-assisted development workflows.
+            </p>
+            <div class="badge-list">
+              <span class="skill-badge">Python</span>
+              <span class="skill-badge">Node.js</span>
+              <span class="skill-badge">React</span>
+              <span class="skill-badge">TypeScript</span>
+              <span class="skill-badge">Java</span>
+              <span class="skill-badge">C++</span>
+              <span class="skill-badge">C#</span>
+              <span class="skill-badge">Go</span>
+              <span class="skill-badge">PostgreSQL</span>
+              <span class="skill-badge">Bootstrap</span>
+              <span class="skill-badge">Tailwind CSS</span>
+              <span class="skill-badge">REST API</span>
+              <span class="skill-badge">Git &amp; GitHub</span>
+              <span class="skill-badge">GitHub Pages</span>
+              <span class="skill-badge">Postman</span>
+              <span class="skill-badge">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROJECTS / PORTFOLIO (TEXT & ICON + FILTER + MODAL) ========== -->
+      <section id="projects" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="proj.title">Projects &amp; Portfolio</h2>
+          <p data-i18n="proj.subtitle">Click a project card to view complete details</p>
+        </div>
+
+        <div class="tab-bar" role="group" aria-label="Filter projects by category">
+          <button class="tab-btn active" data-proj-filter="all" data-i18n="proj.f_all">All</button>
+          <button class="tab-btn" data-proj-filter="web" data-i18n="proj.f_web">Web Dev</button>
+          <button class="tab-btn" data-proj-filter="crud" data-i18n="proj.f_crud">CRUD / System</button>
+          <button class="tab-btn" data-proj-filter="admin" data-i18n="proj.f_admin">Admin &amp; Data</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Proyek Utama 1 -->
+          <article class="project-card card" data-proj-cats="web crud" data-project-id="qr-attendance" tabindex="0" role="button" aria-label="Open details for QR Code Student Attendance Web Application">
+            <div class="project-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3z"></path>
+                  <path d="M20 14v.01"></path><path d="M20 20h-6"></path><path d="M20 17v3"></path>
+                </svg>
+              </div>
+              <span class="tag tag-accent" data-i18n="proj.p1_badge">Thesis Project</span>
+            </div>
+
+            <h3 data-i18n="proj.p1_title">QR Code Student Attendance Web Application</h3>
+            <p class="muted" data-i18n="proj.p1_desc">
+              Web-based student attendance system designed for SMK Perkasa 2 Cimanggung to replace manual logging with fast QR Code scanning and structured recap reports.
+            </p>
+
+            <div class="badge-list compact">
+              <span class="skill-badge">PHP</span>
+              <span class="skill-badge">CodeIgniter 4</span>
+              <span class="skill-badge">MySQL</span>
+              <span class="skill-badge">HTML/CSS/JS</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="text-btn open-modal-btn" type="button" data-project-id="qr-attendance" data-i18n="proj.p1_detail">View Details &rarr;</button>
+              <a href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" class="muted-link" data-i18n="proj.p1_github">GitHub Profile</a>
+            </div>
+          </article>
+
+          <!-- Info Proyek Lainnya di GitHub -->
+          <article class="project-card project-note-card card" data-proj-cats="all-only">
+            <div class="project-top">
+              <div class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <span class="tag">GitHub</span>
+            </div>
+            <h3 data-i18n="proj.more_title">More Projects Coming Soon</h3>
+            <p class="muted" data-i18n="proj.more_desc">
+              Additional university and personal projects are currently being reviewed and tested before being published to my GitHub repository.
+            </p>
+            <div class="project-actions">
+              <a href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="proj.more_link">Visit github.com/Dulz12 &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tampilan jika kategori filter belum memiliki proyek selesai -->
+        <div id="projEmpty" class="empty-state card" hidden>
+          <h3 data-i18n="proj.empty_title">No published project in this category yet</h3>
+          <p class="muted" data-i18n="proj.empty_desc">
+            Additional projects in this category are currently under final testing and will be uploaded to GitHub soon.
+          </p>
+          <a href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="proj.empty_cta">Check GitHub Updates &rarr;</a>
+        </div>
+      </section>
+
+      <!-- ========== CERTIFICATIONS (6 ITEM, GRID 3x2) ========== -->
+      <section id="certifications" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="cert.title">Certifications &amp; Training</h2>
+          <p data-i18n="cert.subtitle">Verified learning programs, webinars, and internship credentials</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c1_date">September 4, 2024</span>
+            <h3 data-i18n="cert.c1_title">Job Readiness Webinar: Digitization – Cyber Resilience</h3>
+            <span class="cert-tag">Cyber Resilience</span>
+          </article>
+
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c2_date">September – November 2022</span>
+            <h3 data-i18n="cert.c2_title">INCO Academy – Work In Tech Indonesia</h3>
+            <span class="cert-tag">Tech Program</span>
+          </article>
+
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c3_date">November 28, 2022</span>
+            <h3 data-i18n="cert.c3_title">Google IT Support Professional</h3>
+            <span class="cert-tag">IT Support</span>
+          </article>
+
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c4_date">February – August 2024</span>
+            <h3 data-i18n="cert.c4_title">READY4AI &amp; Security Training</h3>
+            <span class="cert-tag">AI &amp; Security</span>
+          </article>
+
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c5_date">April 22, 2026</span>
+            <h3 data-i18n="cert.c5_title">Tools Artificial Intelligence</h3>
+            <span class="cert-tag">AI Tools</span>
+          </article>
+
+          <article class="cert-card card">
+            <span class="item-date" data-i18n="cert.c6_date">2020 (2 Months)</span>
+            <h3 data-i18n="cert.c6_title">Internship Certificate — PT Telkom</h3>
+            <p class="muted cert-sub" data-i18n="cert.c6_sub">Fiber Optic Technician &bull; Sadang Serang, Bandung</p>
+            <span class="cert-tag">Internship</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========== CONTACT & SOCIAL MEDIA ========== -->
+      <section id="contact" class="section reveal">
+        <div class="section-header">
+          <h2 data-i18n="contact.title">Contact &amp; Social Media</h2>
+          <p data-i18n="contact.subtitle">Let's connect for full-time roles or freelance collaborations</p>
+        </div>
+
+        <div class="cta-banner card">
+          <div>
+            <h3 data-i18n="contact.cta_title">Ready to contribute to your team or project</h3>
+            <p class="muted" data-i18n="contact.cta_desc">
+              Available for full-time IT/Admin/Web Developer roles and freelance projects (websites, CRUD systems, and data administration).
+            </p>
+            <p class="reloc-note" data-i18n="contact.reloc_note">Based in Bandung &bull; Ready to relocate out of city or province</p>
+          </div>
+          <div class="cta-actions">
+            <a href="mailto:abdulrohmanhoerudin@gmail.com" class="btn btn-primary" data-i18n="contact.btn_email">Send Email</a>
+            <a href="assets/cv-abdul-rohman-hoerudin.pdf" class="btn btn-secondary" download data-i18n="contact.btn_cv">Download CV</a>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:abdulrohmanhoerudin@gmail.com" class="contact-card card">
+            <strong>Email</strong>
+            <span class="muted">abdulrohmanhoerudin@gmail.com</span>
+          </a>
+          <a href="https://wa.me/6285124486914" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <strong>WhatsApp</strong>
+            <span class="muted">+62 851-2448-6914</span>
+          </a>
+          <a href="https://www.linkedin.com/in/abdul-rohman-a61974383/" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <strong>LinkedIn</strong>
+            <span class="muted">in/abdul-rohman-a61974383</span>
+          </a>
+          <a href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <strong>GitHub</strong>
+            <span class="muted">github.com/Dulz12</span>
+          </a>
+          <a href="https://instagram.com/al_dulz" target="_blank" rel="noopener noreferrer" class="contact-card card">
+            <strong>Instagram</strong>
+            <span class="muted">@al_dulz</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========== FOOTER ========== -->
+      <footer class="footer">
+        <p>&copy; <span id="year">2026</span> Abdul Rohman Hoerudin, S.Kom. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <a href="#home" class="inline-link" data-i18n="footer.top">Back to top &uarr;</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ========== PROJECT DETAIL MODAL POPUP ========== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog card">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-accent" id="modalCategory">Thesis Project</span>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Diisi otomatis oleh script.js sesuai bahasa aktif -->
+      </div>
+
+      <div class="modal-foot">
+        <a id="modalGithub" href="https://github.com/Dulz12" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="modal.github">Open GitHub</a>
+        <button id="modalCloseBtn" class="btn btn-outline" type="button" data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
